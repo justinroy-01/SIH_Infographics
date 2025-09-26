@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streamlining Campus Placements</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 384px;
+            }
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid #92C9FF;
+            background-color: #D0E9FF;
+            color: #004AAD;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            min-height: 100px;
+            font-weight: 600;
+        }
+        .flow-arrow {
+            font-size: 2.5rem;
+            color: #0062D5;
+            align-self: center;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#004AAD] mb-2">The Campus Placement Maze</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">Transforming the journey from internship to placement from a manual scavenger hunt into a data-driven career launchpad.</p>
+        </header>
+
+        <section id="problem" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-8">A System Drowning in Manual Tasks</h2>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mb-10">The current process is a fragmented web of emails, spreadsheets, and physical paperwork, creating significant friction for every stakeholder involved.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-[#0062D5] mb-3">🎓 Students</h3>
+                    <ul class="space-y-2 text-gray-700 list-inside">
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Missed deadlines from scattered notices.</li>
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Repetitive resume and document submissions.</li>
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> No visibility into application status.</li>
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Administrative chase cycles waste valuable time.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-[#0062D5] mb-3">🏢 Placement Cell</h3>
+                    <ul class="space-y-2 text-gray-700 list-inside">
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Manual tracking with disconnected spreadsheets.</li>
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Hours spent on status updates and reminders.</li>
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Difficulty in matching students to best-fit roles.</li>
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Inability to focus on high-value coaching.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-2xl font-bold text-[#0062D5] mb-3">👨‍🏫 Mentors & Faculty</h3>
+                    <ul class="space-y-2 text-gray-700 list-inside">
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Approval requests lost in email chains.</li>
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Lack of a central view of student progress.</li>
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Scheduling conflicts with academic timetables.</li>
+                        <li><span class="font-bold text-[#419BFF] mr-2">&#10007;</span> Manual paperwork for tracking and feedback.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="quantifying" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-8">Quantifying the Chaos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center text-[#0062D5] mb-4">Primary Sources of Inefficiency</h3>
+                    <p class="text-sm text-center text-gray-500 mb-4">A significant portion of the placement cell's time is consumed by low-value, repetitive administrative work that could be automated.</p>
+                    <div class="chart-container">
+                        <canvas id="inefficiencyChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center text-[#0062D5] mb-4">Application Funnel Friction</h3>
+                    <p class="text-sm text-center text-gray-500 mb-4">Many potential opportunities are missed not due to lack of skill, but due to process failures and communication gaps.</p>
+                    <div class="chart-container">
+                        <canvas id="funnelChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="mb-16 bg-white rounded-lg shadow-md p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-4">The Solution: A Unified Digital Platform</h2>
+            <p class="text-center max-w-4xl mx-auto text-gray-600 mb-10">Introducing an integrated, role-based portal that serves as a single source of truth for all internship and placement activities, simplifying every step for students, staff, and employers.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-5 items-center gap-6">
+                <div class="flex flex-col items-center text-center">
+                    <div class="text-5xl mb-2">🎓</div>
+                    <h4 class="font-bold text-[#0062D5]">Students</h4>
+                </div>
+                <div class="text-4xl text-center text-[#92C9FF] hidden md:block">&harr;</div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="p-6 bg-[#004AAD] rounded-full inline-block shadow-lg">
+                        <div class="text-5xl">🏛️</div>
+                    </div>
+                    <h4 class="font-bold text-xl mt-4 text-[#004AAD]">Central Portal</h4>
+                    <p class="text-xs text-gray-500">Single Source of Truth</p>
+                </div>
+                <div class="text-4xl text-center text-[#92C9FF] hidden md:block">&harr;</div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="text-5xl mb-2">🏢</div>
+                    <h4 class="font-bold text-[#0062D5]">Campus Staff</h4>
+                </div>
+            </div>
+        </section>
+        
+        <section id="workflow" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-8">The New Streamlined Workflow</h2>
+            <div class="grid grid-cols-1 md:grid-cols-11 gap-4">
+                <div class="flow-step md:col-span-2">1. Opportunity Published by Placement Cell</div>
+                <div class="flow-arrow hidden md:block">&rarr;</div>
+                <div class="flow-step md:col-span-2">2. Automated Student Matching & Notify</div>
+                <div class="flow-arrow hidden md:block">&rarr;</div>
+                <div class="flow-step md:col-span-2">3. Student Applies with a Single Click</div>
+                <div class="flow-arrow hidden md:block">&rarr;</div>
+                <div class="flow-step md:col-span-3">4. Mentor Approval via Automated Request</div>
+                
+                <div class="md:col-start-1 md:col-span-11 grid grid-cols-1 md:grid-cols-11 gap-4 mt-4">
+                    <div class="flow-step md:col-start-9 md:col-span-3">5. Interview Scheduling & Sync</div>
+                    <div class="flow-arrow hidden md:block md:col-start-8 md:row-start-1 transform -scale-x-100">&rarr;</div>
+                    <div class="flow-step md:col-start-5 md:col-span-3">6. Supervisor Feedback Logged</div>
+                    <div class="flow-arrow hidden md:block md:col-start-4 md:row-start-1 transform -scale-x-100">&rarr;</div>
+                    <div class="flow-step md:col-start-1 md:col-span-3">7. Certificate & Analytics Generated</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-8">Role-Based Features & Benefits</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-[#419BFF]">
+                    <h3 class="text-xl font-bold text-[#0062D5] mb-4">For Students</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>✔️ Single digital profile</li>
+                        <li>✔️ AI-powered recommendations</li>
+                        <li>✔️ One-click application</li>
+                        <li>✔️ Real-time status tracking</li>
+                        <li>✔️ Verified skill badges</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-[#0062D5]">
+                    <h3 class="text-xl font-bold text-[#0062D5] mb-4">For Placement Cell</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>✔️ Centralized dashboard</li>
+                        <li>✔️ Post & manage openings</li>
+                        <li>✔️ Automated notifications</li>
+                        <li>✔️ Real-time analytics</li>
+                        <li>✔️ Reduced admin overhead</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-[#004AAD]">
+                    <h3 class="text-xl font-bold text-[#0062D5] mb-4">For Mentors</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>✔️ Digital approval workflow</li>
+                        <li>✔️ View student progress</li>
+                        <li>✔️ Calendar integration</li>
+                        <li>✔️ Simplified feedback loop</li>
+                        <li>✔️ No more lost emails</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-[#92C9FF]">
+                    <h3 class="text-xl font-bold text-[#0062D5] mb-4">For Employers</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>✔️ Access to verified talent</li>
+                        <li>✔️ Role-based data access</li>
+                        <li>✔️ Simplified scheduling</li>
+                        <li>✔️ Direct feedback portal</li>
+                        <li>✔️ Secure & private</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="impact" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-8">Projected Impact & Success Metrics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center text-[#0062D5] mb-4">Administrative Time Saved (Weekly)</h3>
+                    <p class="text-sm text-center text-gray-500 mb-4">Shifting focus from manual data entry and communication to strategic student coaching and employer relations.</p>
+                    <div class="chart-container">
+                        <canvas id="timeSavedChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center text-[#0062D5] mb-4">Improved Student Outcomes</h3>
+                    <p class="text-sm text-center text-gray-500 mb-4">A transparent and efficient process leads to higher satisfaction and better placement conversion rates over time.</p>
+                    <div class="chart-container">
+                        <canvas id="outcomesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center pt-8 border-t border-gray-200">
+            <p class="text-gray-600">&copy; 2025 Campus Placement Solutions. A proposal for a more efficient future.</p>
+        </footer>
+
+    </div>
+
+<script>
+    function wrapLabels(label, maxLength) {
+        if (typeof label !== 'string' || label.length <= maxLength) {
+            return label;
+        }
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = '';
+        for (const word of words) {
+            if ((currentLine + ' ' + word).trim().length > maxLength && currentLine.length > 0) {
+                lines.push(currentLine);
+                currentLine = word;
+            } else {
+                currentLine = (currentLine + ' ' + word).trim();
+            }
+        }
+        if (currentLine.length > 0) {
+            lines.push(currentLine);
+        }
+        return lines;
+    }
+
+    const tooltipTitleCallback = {
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    function renderInefficiencyChart() {
+        const ctx = document.getElementById('inefficiencyChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Manual Data Entry', 'Communication Lag', 'Approval Delays', 'Searching for Info'],
+                datasets: [{
+                    label: '% of Time Spent',
+                    data: [45, 25, 20, 10],
+                    backgroundColor: ['#004AAD', '#0062D5', '#419BFF', '#92C9FF'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    ...tooltipTitleCallback.plugins
+                }
+            }
+        });
+    }
+
+    function renderFunnelChart() {
+        const ctx = document.getElementById('funnelChart').getContext('2d');
+        const labels = ['Relevant Opportunities', 'Applications Submitted', 'Interviews Scheduled', 'Offers Received'];
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels.map(l => wrapLabels(l, 16)),
+                datasets: [{
+                    label: 'Current State',
+                    data: [100, 60, 35, 20],
+                    backgroundColor: '#419BFF',
+                    borderRadius: 4,
+                }, {
+                    label: 'With Process Gaps',
+                    data: [100, 100, 100, 100],
+                    backgroundColor: '#D0E9FF',
+                    borderRadius: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        stacked: true,
+                    },
+                    y: {
+                        beginAtZero: true,
+                        stacked: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) { return value + '%' }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    ...tooltipTitleCallback.plugins
+                }
+            }
+        });
+    }
+
+    function renderTimeSavedChart() {
+        const ctx = document.getElementById('timeSavedChart').getContext('2d');
+        const labels = ['Data Entry', 'Reporting', 'Communication', 'Student Coaching'];
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels.map(l => wrapLabels(l, 16)),
+                datasets: [{
+                    label: 'Before Platform',
+                    data: [15, 10, 10, 5],
+                    backgroundColor: '#92C9FF',
+                    borderRadius: 4
+                }, {
+                    label: 'After Platform',
+                    data: [2, 3, 4, 20],
+                    backgroundColor: '#0062D5',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Hours per Week'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    ...tooltipTitleCallback.plugins
+                }
+            }
+        });
+    }
+
+    function renderOutcomesChart() {
+        const ctx = document.getElementById('outcomesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'],
+                datasets: [{
+                    label: 'Placement Conversion Rate',
+                    data: [65, 72, 80, 88],
+                    borderColor: '#0062D5',
+                    backgroundColor: 'rgba(0, 98, 213, 0.1)',
+                    fill: true,
+                    tension: 0.3
+                }, {
+                    label: 'Student Satisfaction Score',
+                    data: [6.5, 7.8, 8.5, 9.2],
+                    borderColor: '#419BFF',
+                    backgroundColor: 'rgba(65, 155, 255, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'Conversion Rate (%)'
+                        },
+                        min: 50,
+                        max: 100
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: 'Satisfaction (out of 10)'
+                        },
+                        min: 5,
+                        max: 10,
+                        grid: {
+                            drawOnChartArea: false,
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    ...tooltipTitleCallback.plugins
+                }
+            }
+        });
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        renderInefficiencyChart();
+        renderFunnelChart();
+        renderTimeSavedChart();
+        renderOutcomesChart();
+    });
+</script>
+
+</body>
+</html>
